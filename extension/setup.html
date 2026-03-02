@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>QuickFeedback - 初期設定</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f0f0f;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 520px;
+      width: 100%;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: #ff4b4b;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 40px;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .description {
+      font-size: 14px;
+      color: #888;
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    .step {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .step-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #ff4b4b;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .step p {
+      font-size: 14px;
+      color: #aaa;
+      line-height: 1.6;
+    }
+
+    .step a {
+      color: #ff4b4b;
+      text-decoration: none;
+    }
+
+    .step a:hover { text-decoration: underline; }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #ccc;
+    }
+
+    .label-note {
+      font-size: 12px;
+      color: #666;
+      font-weight: 400;
+      margin-left: 8px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus { border-color: #ff4b4b; }
+
+    input[type="text"]::placeholder { color: #555; }
+
+    .btn-save {
+      background: #ff4b4b;
+      color: #fff;
+      border: none;
+      padding: 14px 32px;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s, transform 0.1s;
+      margin-top: 8px;
+    }
+
+    .btn-save:hover { background: #e03c3c; }
+    .btn-save:active { transform: scale(0.98); }
+
+    .success-msg {
+      display: none;
+      background: #0d2a0d;
+      border: 1px solid #22c55e;
+      color: #22c55e;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .error-msg {
+      display: none;
+      background: #2a0d0d;
+      border: 1px solid #ff4b4b;
+      color: #ff4b4b;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      text-align: center;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">QuickFeedback</div>
+    <div class="subtitle">初期設定</div>
+
+    <h1>Cloudinaryを設定しよう</h1>
+    <p class="description">
+      QuickFeedbackは動画をCloudinaryに保存します。<br>
+      無料で使えるアカウントを作成して、以下の情報を入力してください。
+    </p>
+
+    <div class="step">
+      <div class="step-title">Step 1 — アカウント作成</div>
+      <p>
+        <a href="https://cloudinary.com/users/register_free" target="_blank">Cloudinary の無料登録ページ</a>
+        でアカウントを作成してください（クレジットカード不要）。
+      </p>
+    </div>
+
+    <div class="step">
+      <div class="step-title">Step 2 — Upload Preset を作成</div>
+      <p>
+        ログイン後、「Settings」→「Upload」→「Upload presets」で<br>
+        「Add upload preset」をクリック。<br>
+        <strong>Signing Mode を "Unsigned" に変更</strong>して保存してください。
+      </p>
+    </div>
+
+    <div class="step">
+      <div class="step-title">Step 3 — 情報を入力</div>
+      <p>ダッシュボード上部に表示される「Cloud Name」と、作成した「Upload Preset名」を入力してください。</p>
+    </div>
+
+    <div style="margin-top: 32px;">
+      <div class="form-group">
+        <label for="cloud-name">
+          Cloud Name
+          <span class="label-note">例: myname123</span>
+        </label>
+        <input type="text" id="cloud-name" placeholder="Cloud Nameを入力">
+      </div>
+
+      <div class="form-group">
+        <label for="upload-preset">
+          Upload Preset
+          <span class="label-note">Unsignedのものを使用</span>
+        </label>
+        <input type="text" id="upload-preset" placeholder="Upload Preset名を入力">
+      </div>
+
+      <button class="btn-save" id="save-btn">保存して始める</button>
+      <div class="success-msg" id="success-msg">設定を保存しました！このタブを閉じて、拡張機能アイコンをクリックして録画を始めてください。</div>
+      <div class="error-msg" id="error-msg">Cloud NameとUpload Preset両方を入力してください。</div>
+    </div>
+  </div>
+
+  <script src="setup.js"></script>
+</body>
+</html>
